@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberShield TN - درع الأمان السيبراني التونسي</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { tajawal: ['Tajawal', 'sans-serif'] },
+            colors: {
+              'cyber-blue': '#0066CC',
+              'cyber-green': '#00A651',
+              'cyber-red': '#DC3545',
+              'cyber-dark': '#1A1A2E',
+              'cyber-light': '#F8F9FA',
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="h-full bg-cyber-light text-gray-800 overflow-auto">
+    <div id="app" class="min-h-full w-full">
+      <!-- Navigation -->
+      <nav id="main-nav" class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+              <div
+                class="w-10 h-10 bg-gradient-to-br from-cyber-blue to-cyber-dark rounded-xl flex items-center justify-center"
+              >
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+              </div>
+              <span id="nav-title" class="font-bold text-xl text-cyber-dark">CyberShield TN</span>
+            </div>
+            <button
+              id="mobile-menu-btn"
+              class="md:hidden p-2 rounded-lg hover:bg-gray-100"
+              onclick="toggleMobileMenu()"
+            >
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+            <div class="hidden md:flex items-center gap-6">
+              <button onclick="navigateTo('home')" class="nav-link text-gray-600 hover:text-cyber-blue transition-colors">الرئيسية</button>
+              <button onclick="navigateTo('simulations')" class="nav-link text-gray-600 hover:text-cyber-blue transition-colors">المحاكاة</button>
+              <button onclick="navigateTo('detector')" class="nav-link text-gray-600 hover:text-cyber-blue transition-colors">كاشف التحيل</button>
+              <button onclick="navigateTo('game')" class="nav-link text-gray-600 hover:text-cyber-blue transition-colors">اختبار التحيل</button>
+              <button onclick="navigateTo('dashboard')" class="nav-link text-gray-600 hover:text-cyber-blue transition-colors">لوحة التحكم</button>
+            </div>
+          </div>
+          <div id="mobile-menu" class="hidden md:hidden pb-4">
+            <div class="flex flex-col gap-2">
+              <button onclick="navigateTo('home'); toggleMobileMenu();" class="text-right py-2 px-4 rounded-lg hover:bg-gray-100 text-gray-700">🏠 الرئيسية</button>
+              <button onclick="navigateTo('simulations'); toggleMobileMenu();" class="text-right py-2 px-4 rounded-lg hover:bg-gray-100 text-gray-700">🎮 المحاكاة التفاعلية</button>
+              <button onclick="navigateTo('detector'); toggleMobileMenu();" class="text-right py-2 px-4 rounded-lg hover:bg-gray-100 text-gray-700">🔍 كاشف التحيل</button>
+              <button onclick="navigateTo('game'); toggleMobileMenu();" class="text-right py-2 px-4 rounded-lg hover:bg-gray-100 text-gray-700">🎯 اختبار التحيل</button>
+              <button onclick="navigateTo('dashboard'); toggleMobileMenu();" class="text-right py-2 px-4 rounded-lg hover:bg-gray-100 text-gray-700">📊 لوحة التحكم</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Page Container -->
+      <main id="page-container" class="w-full">
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section">
+          <div class="gradient-hero text-white py-16 px-4">
+            <div class="max-w-4xl mx-auto text-center">
+              <div class="mb-6 slide-in">
+                <div class="w-24 h-24 mx-auto bg-white/20 rounded-full flex items-center justify-center mb-4 pulse-animation">
+                  <svg class="w-14 h-14" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                    />
+                  </svg>
+                </div>
+                <h1 id="hero-title" class="text-4xl md:text-5xl font-extrabold mb-4">CyberShield TN</h1>
+                <p id="hero-subtitle" class="text-xl md:text-2xl opacity-90 mb-2">احمي روحك من التحيل الإلكتروني</p>
+                <p class="text-lg opacity-75">المنصة التونسية الأولى للتوعية والحماية من الاحتيال الرقمي</p>
+              </div>
+              <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <button onclick="navigateTo('simulations')" class="bg-white text-cyber-blue px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-lg">🎮 ابدأ التدريب</button>
+                <button onclick="navigateTo('detector')" class="bg-cyber-green text-white px-8 py-3 rounded-full font-bold hover:bg-green-600 transition-all transform hover:scale-105 shadow-lg">🔍 فحص رسالة مشبوهة</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- User Level Card -->
+          <div class="max-w-4xl mx-auto px-4 -mt-8">
+            <div id="user-level-card" class="bg-white rounded-2xl shadow-xl p-6 card-hover">
+              <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                  <div id="level-icon" class="w-16 h-16 bg-gradient-to-br from-cyber-blue to-blue-600 rounded-full flex items-center justify-center text-3xl">🛡️</div>
+                  <div>
+                    <p class="text-gray-500 text-sm">مستواك الحالي</p>
+                    <h3 id="user-level-text" class="text-2xl font-bold text-cyber-dark">مبتدئ</h3>
+                  </div>
+                </div>
+                <div class="text-left">
+                  <p class="text-gray-500 text-sm">النقاط</p>
+                  <p id="total-score" class="text-3xl font-bold text-cyber-blue">0</p>
+                </div>
+              </div>
+              <div class="mt-4">
+                <div class="flex justify-between text-sm text-gray-500 mb-1">
+                  <span>التقدم للمستوى التالي</span>
+                  <span id="progress-text">0%</span>
+                </div>
+                <div class="h-3 bg-gray-200 rounded-full overflow-hidden">
+                  <div id="progress-fill" class="h-full bg-gradient-to-r from-cyber-blue to-cyber-green progress-bar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Common Cyber Threats (dynamic cards + detail modal) -->
+          <div class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center text-cyber-dark mb-2">التهديدات السيبرانية الشائعة</h2>
+            <p class="text-center text-gray-600 mb-10">اضغط على أي بطاقة لمعرفة التفاصيل وكيفية الوقاية</p>
+            <div id="cyber-threats-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+          </div>
+
+          <!-- Threat detail modal -->
+          <div id="threat-detail-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target === event.currentTarget) closeThreatDetail()">
+            <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto shadow-2xl p-6" onclick="event.stopPropagation()">
+              <div class="flex justify-between items-start mb-4">
+                <span id="threat-detail-icon" class="text-4xl"></span>
+                <button type="button" onclick="closeThreatDetail()" class="p-2 rounded-full hover:bg-gray-100 text-gray-500">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <h3 id="threat-detail-title" class="text-xl font-bold text-cyber-dark mb-4"></h3>
+              <div id="threat-detail-body" class="text-gray-700 text-right space-y-4"></div>
+            </div>
+          </div>
+
+          <!-- Features Grid (dynamic) -->
+          <div class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center text-cyber-dark mb-10">خدماتنا</h2>
+            <div id="features-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+          </div>
+
+          <!-- Statistics Section (dynamic) - Kaspersky 2024 -->
+          <div class="bg-cyber-dark text-white py-12 px-4">
+            <div class="max-w-6xl mx-auto">
+              <h2 class="text-2xl font-bold text-center mb-8">إحصائيات الأمان السيبراني في تونس والعالم</h2>
+              <div id="statistics-grid" class="grid grid-cols-2 md:grid-cols-4 gap-6"></div>
+              <p class="text-center text-white/70 text-sm mt-6">
+                مصدر: تقرير كاسبرسكي 2024 —
+                <a href="https://alhorria.com/2025/02/25/كاسبرسكي-ترصد-ما-يقارب-900-مليون-محاولة-ت/" target="_blank" rel="noopener" class="underline hover:text-white">جريدة الحرية التونسية</a>
+              </p>
+            </div>
+          </div>
+
+          <!-- Common Threats (dynamic) -->
+          <div class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-3xl font-bold text-center text-cyber-dark mb-10">أكثر التهديدات شيوعاً في تونس</h2>
+            <div id="threats-grid" class="grid md:grid-cols-3 gap-6"></div>
+          </div>
+        </section>
+
+        <!-- SIMULATIONS PAGE -->
+        <section id="page-simulations" class="page-section hidden">
+          <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="text-center mb-10">
+              <h1 class="text-3xl font-bold text-cyber-dark mb-4">🎮 المحاكاة التفاعلية</h1>
+              <p class="text-gray-600">اختبر نفسك في سيناريوهات حقيقية من التحيل الإلكتروني</p>
+            </div>
+            <div id="simulation-list" class="grid gap-4"></div>
+          </div>
+          <div id="simulation-container" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" onclick="if(event.target === event.currentTarget) closeSimulation()">
+            <div id="simulation-content" class="bg-white rounded-2xl max-w-lg w-full max-h-[90%] overflow-auto shadow-2xl" onclick="event.stopPropagation()"></div>
+          </div>
+        </section>
+
+        <!-- AI DETECTOR PAGE -->
+        <section id="page-detector" class="page-section hidden">
+          <div class="max-w-2xl mx-auto px-4 py-8">
+            <div class="text-center mb-8">
+              <div class="w-20 h-20 mx-auto bg-gradient-to-br from-cyber-green to-emerald-600 rounded-full flex items-center justify-center text-4xl mb-4 pulse-animation">🔬</div>
+              <h1 class="text-3xl font-bold text-cyber-dark mb-2">كاشف التحيل بالذكاء الاصطناعي</h1>
+              <p class="text-gray-600">الصق أي رسالة مشبوهة وخلي الذكاء الاصطناعي يحللها</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mb-6">
+              <button onclick="setDetectorType('sms', this)" class="detector-type-btn active-type bg-cyber-blue text-white px-4 py-2 rounded-full text-sm font-medium transition-all">📱 SMS</button>
+              <button onclick="setDetectorType('whatsapp', this)" class="detector-type-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-300">💬 واتساب</button>
+              <button onclick="setDetectorType('email', this)" class="detector-type-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-300">📧 إيميل</button>
+              <button onclick="setDetectorType('url', this)" class="detector-type-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-300">🔗 رابط</button>
+              <button onclick="setDetectorType('qr', this)" class="detector-type-btn bg-gray-200 text-gray-700 px-4 py-2 rounded-full text-sm font-medium transition-all hover:bg-gray-300">📷 رمز QR</button>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+              <!-- Text input (SMS / WhatsApp / Email / Link) -->
+              <div id="detector-text-wrap">
+                <label id="detector-label" class="block text-gray-700 font-medium mb-2">الصق رسالة SMS هنا:</label>
+                <textarea
+                  id="detector-input"
+                  class="w-full h-32 p-4 border-2 border-gray-200 rounded-xl focus:border-cyber-blue focus:outline-none resize-none text-right"
+                  placeholder="مثال: طردك من البوسطة التونسية جاهز للاستلام. خلص 5 دينار من هنا: http://poste-tn.xyz/pay"
+                  dir="rtl"
+                ></textarea>
+              </div>
+              <!-- QR code upload -->
+              <div id="detector-qr-wrap" class="hidden">
+                <label class="block text-gray-700 font-medium mb-2">ارفع صورة رمز QR للمسح:</label>
+                <div id="qr-drop-zone" class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center bg-gray-50 hover:bg-gray-100 transition-colors cursor-pointer">
+                  <input type="file" id="qr-file-input" accept="image/*" class="hidden" />
+                  <div id="qr-placeholder" class="text-gray-500">
+                    <span class="text-4xl block mb-2">📷</span>
+                    <p class="font-medium">اضغط أو اسحب صورة QR هنا</p>
+                    <p class="text-sm mt-1">PNG, JPG أو WebP</p>
+                  </div>
+                  <div id="qr-preview" class="hidden">
+                    <img id="qr-preview-img" src="" alt="QR" class="max-h-32 mx-auto rounded-lg" />
+                    <p id="qr-file-name" class="text-sm text-gray-600 mt-2"></p>
+                  </div>
+                </div>
+              </div>
+              <button id="analyze-btn" onclick="analyzeMessage()" class="w-full mt-4 bg-gradient-to-r from-cyber-green to-emerald-600 text-white py-3 rounded-xl font-bold hover:opacity-90 transition-all flex items-center justify-center gap-2">
+                <span>🔍</span><span id="analyze-btn-text">تحليل الرسالة</span>
+              </button>
+            </div>
+            <div id="analysis-result" class="hidden"></div>
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+              <h3 class="font-bold text-cyber-dark mb-4">🔴 أمثلة على رسائل مشبوهة للاختبار:</h3>
+              <div id="example-messages" class="space-y-3"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SCAM HUNTER GAME PAGE -->
+        <section id="page-game" class="page-section hidden">
+          <div class="max-w-2xl mx-auto px-4 py-8">
+            <div class="text-center mb-8">
+              <div class="w-20 h-20 mx-auto bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full flex items-center justify-center text-4xl mb-4">🎯</div>
+              <h1 class="text-3xl font-bold text-cyber-dark mb-2">اختبار التحيل</h1>
+              <p class="text-gray-600">اختبر مهاراتك في اكتشاف محاولات الاحتيال</p>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-4 mb-6">
+              <div class="flex justify-between items-center">
+                <div class="text-center">
+                  <p class="text-gray-500 text-xs">السؤال</p>
+                  <p id="game-question-num" class="text-2xl font-bold text-cyber-dark">1/10</p>
+                </div>
+                <div class="text-center">
+                  <p class="text-gray-500 text-xs">النقاط</p>
+                  <p id="game-score" class="text-2xl font-bold text-cyber-green">0</p>
+                </div>
+                <div class="text-center">
+                  <p class="text-gray-500 text-xs">الوقت</p>
+                  <p id="game-timer" class="text-2xl font-bold text-cyber-blue">30</p>
+                </div>
+              </div>
+            </div>
+            <div id="game-area" class="bg-white rounded-2xl shadow-lg p-6">
+              <div id="game-start-screen" class="text-center py-8">
+                <div class="text-6xl mb-4">🕵️</div>
+                <h2 class="text-2xl font-bold text-cyber-dark mb-4">جاهز تصير صائد نصب؟</h2>
+                <p class="text-gray-600 mb-6">10 أسئلة - 30 ثانية لكل سؤال<br />حاول تحصل على أعلى نتيجة!</p>
+                <div class="space-y-3 mb-6 text-right bg-gray-50 p-4 rounded-xl">
+                  <p class="text-sm text-gray-600">✅ اكتشف الروابط المزيفة</p>
+                  <p class="text-sm text-gray-600">✅ حلل كلمات السر الضعيفة</p>
+                  <p class="text-sm text-gray-600">✅ اكتشف علامات التحيل</p>
+                </div>
+                <button onclick="startGame()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition-all transform hover:scale-105 shadow-lg">🎮 ابدأ اللعب</button>
+              </div>
+              <div id="game-question-screen" class="hidden">
+                <div id="game-question-content"></div>
+              </div>
+              <div id="game-result-screen" class="hidden text-center py-8">
+                <div id="game-result-icon" class="text-6xl mb-4">🏆</div>
+                <h2 id="game-result-title" class="text-2xl font-bold text-cyber-dark mb-2">ممتاز!</h2>
+                <p id="game-result-score" class="text-4xl font-bold text-cyber-green mb-4">80/100</p>
+                <p id="game-result-message" class="text-gray-600 mb-6">أنت صائد نصب محترف!</p>
+                <div id="game-result-badges" class="flex justify-center gap-2 mb-6"></div>
+                <div class="flex gap-3 justify-center">
+                  <button onclick="startGame()" class="bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-6 py-3 rounded-full font-bold hover:opacity-90 transition-all">🔄 العب مرة أخرى</button>
+                  <button onclick="navigateTo('dashboard')" class="bg-gray-200 text-gray-700 px-6 py-3 rounded-full font-bold hover:bg-gray-300 transition-all">📊 شوف إحصائياتك</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="page-dashboard" class="page-section hidden">
+          <div class="max-w-4xl mx-auto px-4 py-8">
+            <div class="text-center mb-8">
+              <h1 class="text-3xl font-bold text-cyber-dark mb-2">📊 لوحة التحكم</h1>
+              <p class="text-gray-600">تابع تقدمك واكتشف نقاط قوتك وضعفك</p>
+            </div>
+            <div class="bg-gradient-to-br from-cyber-blue to-blue-700 text-white rounded-2xl p-6 mb-6 shadow-lg">
+              <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center gap-4">
+                  <div id="dash-level-icon" class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center text-4xl">🛡️</div>
+                  <div>
+                    <p class="opacity-75 text-sm">مستواك الحالي</p>
+                    <h2 id="dash-level-text" class="text-3xl font-bold">مبتدئ</h2>
+                  </div>
+                </div>
+                <div class="text-left">
+                  <p class="opacity-75 text-sm">مجموع النقاط</p>
+                  <p id="dash-total-score" class="text-4xl font-bold">0</p>
+                </div>
+              </div>
+              <div class="mt-6">
+                <div class="flex justify-between text-sm opacity-75 mb-2">
+                  <span>التقدم للمستوى التالي</span>
+                  <span id="dash-progress-text">0%</span>
+                </div>
+                <div class="h-4 bg-white/20 rounded-full overflow-hidden">
+                  <div id="dash-progress-fill" class="h-full bg-white progress-bar" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+              <div class="bg-white rounded-xl p-4 shadow-lg text-center">
+                <div class="text-3xl mb-2">🎮</div>
+                <p id="dash-simulations-count" class="text-2xl font-bold text-cyber-dark">0</p>
+                <p class="text-gray-500 text-sm">محاكاة مكتملة</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-lg text-center">
+                <div class="text-3xl mb-2">✅</div>
+                <p id="dash-success-rate" class="text-2xl font-bold text-cyber-green">0%</p>
+                <p class="text-gray-500 text-sm">نسبة النجاح</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-lg text-center">
+                <div class="text-3xl mb-2">🎯</div>
+                <p id="dash-games-played" class="text-2xl font-bold text-cyber-blue">0</p>
+                <p class="text-gray-500 text-sm">ألعاب</p>
+              </div>
+              <div class="bg-white rounded-xl p-4 shadow-lg text-center">
+                <div class="text-3xl mb-2">🔍</div>
+                <p id="dash-scans-count" class="text-2xl font-bold text-purple-600">0</p>
+                <p class="text-gray-500 text-sm">رسائل محللة</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+              <h3 class="font-bold text-cyber-dark text-xl mb-4">📈 تحليل الأداء</h3>
+              <div id="performance-analysis" class="space-y-4">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-2xl">📱</div>
+                  <div class="flex-1">
+                    <div class="flex justify-between mb-1"><span class="font-medium">رسائل SMS</span><span id="sms-score" class="text-cyber-green font-bold">-</span></div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="sms-bar" class="h-full bg-cyber-green progress-bar" style="width: 0%"></div></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-2xl">📧</div>
+                  <div class="flex-1">
+                    <div class="flex justify-between mb-1"><span class="font-medium">إيميلات</span><span id="email-score" class="text-cyber-blue font-bold">-</span></div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="email-bar" class="h-full bg-cyber-blue progress-bar" style="width: 0%"></div></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-2xl">💬</div>
+                  <div class="flex-1">
+                    <div class="flex justify-between mb-1"><span class="font-medium">واتساب</span><span id="whatsapp-score" class="text-emerald-600 font-bold">-</span></div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="whatsapp-bar" class="h-full bg-emerald-500 progress-bar" style="width: 0%"></div></div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-2xl">🌐</div>
+                  <div class="flex-1">
+                    <div class="flex justify-between mb-1"><span class="font-medium">مواقع تصيد</span><span id="phishing-score" class="text-cyber-red font-bold">-</span></div>
+                    <div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="phishing-bar" class="h-full bg-cyber-red progress-bar" style="width: 0%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+              <h3 class="font-bold text-cyber-dark text-xl mb-4">🕐 النشاط الأخير</h3>
+              <div id="recent-activity" class="space-y-3">
+                <p class="text-gray-500 text-center py-4">لم تقم بأي نشاط بعد. ابدأ بالتدريب!</p>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-lg p-6">
+              <h3 class="font-bold text-cyber-dark text-xl mb-4">🏅 الشارات</h3>
+              <div id="badges-container" class="grid grid-cols-3 md:grid-cols-6 gap-4"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="bg-cyber-dark text-white py-8 px-4 mt-12">
+        <div class="max-w-4xl mx-auto text-center">
+          <div class="flex items-center justify-center gap-3 mb-4">
+            <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="font-bold text-xl">CyberShield TN</span>
+          </div>
+          <p class="text-gray-400 text-sm mb-4">منصة تونسية للتوعية والحماية من الاحتيال الإلكتروني</p>
+          <p class="text-gray-500 text-xs">🇹🇳 صُنع في تونس بكل ❤️ | Hackathon 2026</p>
+        </div>
+      </footer>
+
+      <div id="toast-container" class="fixed bottom-4 left-4 right-4 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+    </div>
+
+    <!-- Optional: Canva SDK (include when embedding in Canva) -->
+    <!-- <script src="/_sdk/element_sdk.js"></script>
+    <script src="/_sdk/data_sdk.js"></script> -->
+
+    <!-- Data files (edit these to change content) -->
+    <script src="data/config.js"></script>
+    <script src="data/levels.js"></script>
+    <script src="data/statistics.js"></script>
+    <script src="data/threats.js"></script>
+    <script src="data/cyber-threats.js"></script>
+    <script src="data/features.js"></script>
+    <script src="data/badges.js"></script>
+    <script src="data/example-messages.js"></script>
+    <script src="data/simulations.js"></script>
+    <script src="data/game-questions.js"></script>
+
+    <!-- App scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/user-level.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/simulations.js"></script>
+    <script src="js/detector.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/app.js"></script>
+
+    <script>
+      // Initialize app when DOM is ready
+      document.addEventListener('DOMContentLoaded', function () {
+        initializeApp();
+      });
+    </script>
+  </body>
+</html>
